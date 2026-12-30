@@ -1,0 +1,5 @@
+# Only the distribution guide and repository rules belong in Git.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
