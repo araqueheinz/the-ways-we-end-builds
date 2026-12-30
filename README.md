@@ -2,7 +2,7 @@
 
 [Latest build](https://github.com/araqueheinz/the-ways-we-end-builds/releases/latest) · [All versions](https://github.com/araqueheinz/the-ways-we-end-builds/releases)
 
-This repository distributes playtest builds to invited testers. The Git branch holds this guide and repository rules. Download the Windows ZIP from the release assets. GitHub's automatic source archives contain only the distribution repository.
+This repository distributes playtest builds to anyone with the release link. The Git branch holds this guide and repository rules. Download the Windows ZIP from the release assets. GitHub's automatic source archives contain only the distribution repository.
 
 ## Installing a build
 
@@ -18,8 +18,8 @@ Choose a version and download its ZIP and checksum file. Compare the SHA-256 val
 
 ## Future launcher
 
-Use the [releases API](https://docs.github.com/en/rest/releases/releases) for this repository. Read `/repos/araqueheinz/the-ways-we-end-builds/releases/latest` for the primary release and paginate `/releases` for history. Handle an empty catalog and distinguish missing access from an unavailable release. Exclude drafts and show prereleases only when the user opts in. Compare semantic versions and track installed tags separately.
+Use the [releases API](https://docs.github.com/en/rest/releases/releases) for this repository. Read `/repos/araqueheinz/the-ways-we-end-builds/releases/latest` for the primary release and paginate `/releases` for history. Handle an empty catalog, rate limits and unavailable releases separately. Exclude drafts and show prereleases only when the user opts in. Compare semantic versions and track installed tags separately.
 
-Use the selected release's asset IDs to download the matching ZIP and checksum. Authenticate invited users with their own read access. Keep credentials in the operating system's credential store and out of distributed files. Verify the digest before extracting to a temporary directory. Reject paths outside the install directory and only register the version after successful extraction and executable validation.
+Use the selected release's asset IDs to download the matching ZIP and checksum. Use anonymous public downloads and respect GitHub rate limits. Never embed a publisher token in the launcher. Verify the digest before extracting to a temporary directory. Reject paths outside the install directory and only register the version after successful extraction and executable validation.
 
 Maintain a local installation record with the tag, asset ID, digest, install path and executable path. Check that the executable exists before launch. Remove only the selected version's managed directory and update the record after successful removal. Preserve user data and other versions. Check for updates on demand or with conditional requests.
